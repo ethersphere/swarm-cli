@@ -1,2 +1,7 @@
-* @Cafe137
-* @slapec93
+# Default owners
+*             @slapec93 @Cafe137
+
+# CI, release and build files: release reviewers or this repo's owners
+/.github/     @ethersphere/release-reviewers @slapec93 @Cafe137
+/CODEOWNERS   @ethersphere/release-reviewers @slapec93 @Cafe137
+Dockerfile*   @ethersphere/release-reviewers @slapec93 @Cafe137
