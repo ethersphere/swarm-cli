@@ -15,7 +15,7 @@ const platformTable = {
   linux: 'linux',
 }
 
-const beeVersion = 'v2.8.3'
+const beeVersion = 'v2.8.4'
 
 export class Quickstart extends RootCommand implements LeafCommand {
   public readonly name = 'quickstart'
@@ -54,13 +54,13 @@ export class Quickstart extends RootCommand implements LeafCommand {
     this.console.info('Light: Full functionality; requires xDAI to launch and xBZZ for uploading and retrieving data.')
 
     const type = await this.console.promptList(['ultra-light', 'light'], 'Select the type of configuration to create')
+    const rpcEndpoint = type === 'light' ? 'blockchain-rpc-endpoint: "https://xdai.fairdatasociety.org"\n' : ''
     writeFileSync(
       'bee.yaml',
       `api-addr: 127.0.0.1:1633
-blockchain-rpc-endpoint: "https://xdai.fairdatasociety.org"
-cors-allowed-origins: ["*"]
+${rpcEndpoint}cors-allowed-origins: ["*"]
 data-dir: "${process.cwd()}/data-dir"
-full-node: false
+node-mode: ${type}
 mainnet: true
 resolver-options: ["https://ethereum-rpc.publicnode.com"]
 storage-incentives-enable: false
