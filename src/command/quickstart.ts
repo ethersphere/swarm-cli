@@ -15,7 +15,7 @@ const platformTable = {
   linux: 'linux',
 }
 
-const beeVersion = 'v2.8.3'
+const beeVersion = 'v2.8.4'
 
 export class Quickstart extends RootCommand implements LeafCommand {
   public readonly name = 'quickstart'
