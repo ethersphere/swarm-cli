@@ -8,7 +8,7 @@ async function uploadAndGetHash(path: string, indexDocument?: string): Promise<R
   const extras = indexDocument ? ['--index-document', indexDocument] : []
   const builder = await invokeTestCli(['upload', path, ...getStampOption(), ...extras])
 
-  return (builder.runnable as Upload).result.getOrThrow()
+  return (builder.runnable as Upload).result.getOrThrow() as Reference
 }
 
 describeCommand(

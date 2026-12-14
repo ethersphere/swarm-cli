@@ -1,4 +1,4 @@
-import { Bee, BeeOptions, Reference } from '@ethersphere/bee-js'
+import { ActReference, Bee, BeeOptions, Reference } from '@ethersphere/bee-js'
 import { Optional } from 'cafe-utility'
 import { ExternalOption, Sourcemap, Utils } from '../../../vendor/commander'
 import PackageJson from '../../../package.json'
@@ -51,7 +51,7 @@ export class RootCommand {
   /**
    * Resulting reference of the command for reflection (e.g. in tests)
    */
-  public result: Optional<Reference> = Optional.empty()
+  public result: Optional<Reference | ActReference> = Optional.empty()
 
   protected init(): void {
     this.commandConfig = new CommandConfig(this.appName, this.console, this.configFile, this.configFolder)

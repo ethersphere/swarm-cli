@@ -1,11 +1,5 @@
 import { MantarayNode, RedundancyLevel } from '@ethersphere/bee-js'
-import {
-  ChunkSplitter,
-  getMaxShards,
-  makeErasureBatch,
-  makeIntermediateChunkHandler,
-  MantarayNode as CoreMantarayNode,
-} from '@ethersphere/core-sdk'
+import { ChunkSplitter, MantarayNode as CoreMantarayNode } from '@ethersphere/core-sdk'
 import { Binary, Optional } from 'cafe-utility'
 import chalk from 'chalk'
 import { readFileSync } from 'fs'
@@ -45,14 +39,9 @@ export class Sync extends RootCommand implements LeafCommand {
   public redundancy!: string
 
   private async expectedReference(data: Uint8Array, level: RedundancyLevel): Promise<Uint8Array> {
-    const onBatch = makeErasureBatch(level, false, async () => {
-      // no-op: only the resulting hash is needed here, nothing to persist
-    })
-    const splitter = new ChunkSplitter(onBatch, getMaxShards(level, false), false, makeIntermediateChunkHandler(level))
-    await splitter.append(data)
-    const root = await splitter.finalize()
+    const root = await ChunkSplitter.split(data, { redundancyLevel: level })
 
-    return root.hash().toUint8Array()
+    return root.toUint8Array()
   }
 
   public async run(): Promise<void> {

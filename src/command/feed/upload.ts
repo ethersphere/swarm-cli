@@ -1,4 +1,4 @@
-import { Reference } from '@ethersphere/bee-js'
+import { ActReference, Reference } from '@ethersphere/bee-js'
 import { Aggregation, LeafCommand, Option } from '../../../vendor/commander'
 import { History } from '../../service/history'
 import { pickStamp } from '../../service/stamp'
@@ -53,7 +53,12 @@ export class Upload extends FeedCommand implements LeafCommand {
 
   private async runUpload(): Promise<Reference> {
     await this.fileUpload.run(true)
+    const reference = this.fileUpload.result.getOrThrow()
 
-    return this.fileUpload.result.getOrThrow()
+    if (reference instanceof ActReference) {
+      throw Error('ACT uploads are not supported by feed upload')
+    }
+
+    return reference
   }
 }
