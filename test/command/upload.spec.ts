@@ -105,7 +105,7 @@ describeCommand(
         ])
 
         const [ref, his] = actUpload(commandBuilder)
-        expect(ref).toHaveLength(64)
+        expect(ref).toHaveLength(162)
         expect(his).toHaveLength(64)
       })
     })

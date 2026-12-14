@@ -58,8 +58,8 @@
   },
   "dependencies": {
     "@ethereumjs/wallet": "^2.0.4",
-    "@ethersphere/bee-js": "^13.2.0",
-    "@ethersphere/core-sdk": "^0.2.2",
+    "@ethersphere/bee-js": "^14.0.0",
+    "@ethersphere/core-sdk": "^2.1.0",
     "cafe-utility": "^33.3.1",
     "chalk": "^2.4.2",
     "cli-table3": "^0.6.5",

@@ -35,7 +35,7 @@ describeCommand('Test Manifest command', ({ consoleMessages, hasMessageContainin
       'index.txt',
       ...getStampOption(),
     ])
-    srcHash = (invocation.runnable as Upload).result.getOrThrow()
+    srcHash = (invocation.runnable as Upload).result.getOrThrow() as Reference
   })
 
   it('should add file', async () => {

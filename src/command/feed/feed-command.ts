@@ -115,7 +115,7 @@ export class FeedCommand extends RootCommand {
       const data = await this.bee.data.download(chunkReference)
       const { reference } = await writer.uploadPayload(stamp, data.toUint8Array())
 
-      return { reference, manifest: feedManifestResult }
+      return { reference, manifest: feedManifestResult.reference }
     } finally {
       spinner.stop()
     }
